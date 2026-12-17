@@ -1,0 +1,78 @@
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/figtree/index.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: 242 244 255;   /* carta lavanda */
+  --panel: 255 255 255;
+  --ink: 27 21 48;        /* inchiostro melanzana */
+  --muted: 104 98 130;
+  --line: 218 220 240;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: 20 18 31;
+  --panel: 33 29 50;
+  --ink: 243 241 255;
+  --muted: 172 167 198;
+  --line: 55 50 80;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: 20 18 31;
+    --panel: 33 29 50;
+    --ink: 243 241 255;
+    --muted: 172 167 198;
+    --line: 55 50 80;
+    color-scheme: dark;
+  }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  font-size: 16px;
+  line-height: 1.5;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, .font-display { font-family: "Bricolage Grotesque Variable", ui-rounded, system-ui, sans-serif; letter-spacing: -0.015em; }
+
+/* focus sempre visibile da tastiera */
+:focus-visible { outline: 3px solid rgb(var(--ink)); outline-offset: 2px; border-radius: 8px; }
+button, a, input, select, textarea { -webkit-appearance: none; appearance: none; }
+select { appearance: auto; -webkit-appearance: menulist; }
+
+input, textarea, select { @apply bg-panel text-ink; font: inherit; }
+input::placeholder, textarea::placeholder { color: rgb(var(--muted) / .75); }
+
+@layer components {
+  .field { @apply w-full rounded-2xl border-2 border-line bg-panel px-4 py-3 text-base outline-none transition-colors focus:border-ink; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold transition-transform active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none select-none; min-height: 48px; }
+  .btn-primary { @apply btn bg-tomato text-block-ink; }
+  .btn-ink { @apply btn bg-ink text-paper; }
+  .btn-soft { @apply btn bg-ink/[.07] text-ink hover:bg-ink/[.12]; }
+  .btn-ghost { @apply btn text-ink hover:bg-ink/[.07]; }
+  .iconbtn { @apply inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/[.08] active:bg-ink/[.14] disabled:opacity-40; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap select-none; min-height: 36px; }
+  .row { @apply flex items-center gap-3 border-b border-line py-3; }
+}
+
+/* colori dei blocchi: il testo sopra è sempre l'inchiostro scuro */
+.on-block { color: #1B1530; }
+.on-block .muted-on-block { color: rgb(27 21 48 / .72); }
+
+/* barra di scorrimento nascosta per le righe di chip */
+.noscroll { scrollbar-width: none; }
+.noscroll::-webkit-scrollbar { display: none; }
+
+/* sicurezza dei bordi su iPhone con tacca */
+.safe-b { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.safe-t { padding-top: max(env(safe-area-inset-top), 0px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
